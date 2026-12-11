@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Blur Dev — Portfolio
 
-## Getting Started
+Portafolio personal de David Flores (Blur Dev), Frontend Developer.
+Dark UI, tipografía display, scroll narrativo con Lenis + Motion y datos tipados que se renderizan en el servidor.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router, Turbopack, Cache Components)
+- **React 19** + **TypeScript**
+- **Tailwind CSS 4** (tokens en `@theme`, sin `tailwind.config.js`)
+- **Motion** (animaciones y scroll linked)
+- **Lenis** (smooth scroll, desactivado con `prefers-reduced-motion`)
+
+## Scripts
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev     # servidor de desarrollo
+npm run build   # build de producción
+npm start       # servidor de producción
+npm run lint    # ESLint (flat config)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Variables de entorno
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Copiá `.env.example` a `.env.local` y definí tu dominio real. Se usa para `metadataBase`, Open Graph, `sitemap.xml` y `robots.txt`.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```bash
+NEXT_PUBLIC_SITE_URL=https://tu-dominio.com
+```
 
-## Learn More
+Sin esa variable, las URLs absolutas apuntan a `http://localhost:3000`.
 
-To learn more about Next.js, take a look at the following resources:
+## Estructura
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/
+    layout.tsx            # fuentes, metadata, JSON-LD, smooth scroll
+    page.tsx              # composición de secciones (Server Component)
+    globals.css           # tema Tailwind 4, utilidades y keyframes
+    opengraph-image.tsx   # tarjeta social generada con next/og
+    icon.svg              # favicon
+    sitemap.ts / robots.ts
+  components/
+    hero/ work/ about/ contact/    # secciones
+    layout/                        # navbar, footer, marquee, smooth scroll
+    ui/                            # Reveal, MagneticLink, SectionHeading
+    icons.tsx                      # iconos SVG inline
+  data/
+    profile.ts            # datos personales, stats, stack, timeline
+    portfolio.ts          # proyectos tipados + metadatos del stack
+public/
+  cv/david-flores-cv.pdf  # CV descargable
+  *.png                   # logos del stack usados en las tarjetas
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Cómo agregar un proyecto
 
-## Deploy on Vercel
+Editá `src/data/portfolio.ts` y agregá un objeto al array `projects`. El tipo `Project` obliga a completar categoría y stack, así que un error de tipeo rompe el build en lugar de la UI.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```ts
+{
+  id: 13,
+  title: "Nombre",
+  description: "Una o dos líneas. Se recortan a dos líneas en la tarjeta.",
+  href: "https://...",
+  image: "https://storage.googleapis.com/blurdev_portfolio_bucket/...",
+  category: "webapp",
+  stack: ["next", "react", "mongo"],
+}
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Si la imagen viene de otro dominio, agregalo en `images.remotePatterns` de `next.config.ts`.
+
+## Decisiones técnicas
+
+- **Datos en el servidor, no por API.** El JSON estático se importa en un Server Component: sin `fetch`, sin estados de carga y con las tarjetas en el HTML inicial.
+- **Un solo elemento interactivo por tarjeta.** La tarjeta entera es un `<a>`; no hay botones anidados dentro de links.
+- **Movimiento con salida.** Todos los componentes de animación respetan `prefers-reduced-motion` y el scroll suave se desactiva solo.
+- **Contraste y semántica verificados.** Lighthouse: 100 en accesibilidad, buenas prácticas y SEO.
+
+## Pendientes
+
+- El PDF en `public/cv/` sigue siendo el CV de 2025. Reemplazalo manteniendo el nombre `david-flores-cv.pdf`.
+- Definir `NEXT_PUBLIC_SITE_URL` en Vercel.
