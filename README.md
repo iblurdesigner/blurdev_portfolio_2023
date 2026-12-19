@@ -25,10 +25,10 @@ npm run lint    # ESLint (flat config)
 Copiá `.env.example` a `.env.local` y definí tu dominio real. Se usa para `metadataBase`, Open Graph, `sitemap.xml` y `robots.txt`.
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://tu-dominio.com
+NEXT_PUBLIC_SITE_URL=https://davidflores.online
 ```
 
-Sin esa variable, las URLs absolutas apuntan a `http://localhost:3000`.
+Sin esa variable, las URLs absolutas apuntan a `http://localhost:3000`. En producción se inyecta en tiempo de build: si cambia el dominio, hay que reconstruir.
 
 ## Estructura
 
@@ -79,7 +79,26 @@ Si la imagen viene de otro dominio, agregalo en `images.remotePatterns` de `next
 - **Movimiento con salida.** Todos los componentes de animación respetan `prefers-reduced-motion` y el scroll suave se desactiva solo.
 - **Contraste y semántica verificados.** Lighthouse: 100 en accesibilidad, buenas prácticas y SEO.
 
+## Deploy
+
+Vive en la VPS de Oracle Cloud (`170.9.228.47`) junto a `alameda.davidflores.online`
+y `n8n.davidflores.online`. Caddy es el único que escucha en 80/443 y hace el TLS
+automático; la app corre en Docker sobre `127.0.0.1:3000`. La guía completa está en
+[`deploy/README.md`](deploy/README.md):
+
+```bash
+cd ~/blurdev_portfolio_2023
+docker compose up -d --build        # build y arranque en 127.0.0.1:3000
+sudo nano /etc/caddy/Caddyfile      # bloque en deploy/Caddyfile.example
+sudo systemctl reload caddy
+bash deploy/redeploy.sh             # publicar el último commit de main
+```
+
+El build usa `output: "standalone"`, así que la imagen final solo lleva `server.js`,
+los estáticos y `public/`.
+
 ## Pendientes
 
-- El PDF en `public/cv/` sigue siendo el CV de 2025. Reemplazalo manteniendo el nombre `david-flores-cv.pdf`.
-- Definir `NEXT_PUBLIC_SITE_URL` en Vercel.
+- Definir `NEXT_PUBLIC_SITE_URL` en producción si el dominio cambia (hoy: `https://davidflores.online`).
+- Borrar `public/David Flores CV2025.pdf`, que quedó como residuo del CV anterior.
+- Borrar los assets sin usar de `public/` (`background_*.jpg`, `logoEmotivo.png`, `next.svg`, `vercel*.svg`, `favicon01.svg`).

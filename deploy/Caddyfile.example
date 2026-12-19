@@ -1,0 +1,45 @@
+# Bloque para /etc/caddy/Caddyfile — davidflores.online (raíz) + n8n
+#
+# IMPORTANTE: hoy el Caddyfile tiene un bloque "davidflores.online" apuntando a
+# n8n (localhost:5678). REEMPLAZÁ ese bloque, no agregues un segundo bloque con
+# el mismo dominio: Caddy rechaza definiciones ambiguas del mismo site address.
+#
+# Antes de pegar: respaldá el archivo actual y verificá que el puerto elegido
+# esté libre en la VPS.
+#
+#   sudo cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.bak
+#   sudo ss -tulpn | grep -E ':3000|:5678'
+#   sudo nano /etc/caddy/Caddyfile
+#   sudo caddy validate --config /etc/caddy/Caddyfile
+#   sudo systemctl reload caddy
+#
+# Caddy termina el TLS (Let's Encrypt) en :80/:443 del host. El contenedor
+# Next.js escucha solo en 127.0.0.1:3000, así que nunca compite por esos puertos.
+
+# Portafolio — Next.js standalone en Docker.
+davidflores.online {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	reverse_proxy localhost:3000
+}
+
+# www -> apex. Requiere un registro A para "www" apuntando a la IP del VPS.
+# Si todavía no existe el registro, comentá este bloque: Caddy no puede emitir
+# el certificado de un nombre que no resuelve y el sitio queda sin activar.
+www.davidflores.online {
+	redir https://davidflores.online{uri} permanent
+}
+
+# n8n — se muda desde la raíz a su propio subdominio.
+# Requiere el registro DNS "n8n" (A → 170.9.228.47) y estos valores en el
+# entorno del contenedor de n8n; si no, los webhooks siguen publicando la URL
+# del dominio raíz y dejan de funcionar:
+#
+#   N8N_HOST=n8n.davidflores.online
+#   N8N_PROTOCOL=https
+#   N8N_EDITOR_BASE_URL=https://n8n.davidflores.online/
+#   N8N_WEBHOOK_URL=https://n8n.davidflores.online/
+#   N8N_PROXY_HOPS=1
+n8n.davidflores.online {
+	reverse_proxy localhost:5678
+}

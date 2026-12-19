@@ -30,7 +30,7 @@ export default function Work({ projects }: { projects: Project[] }) {
                 Proyectos que ya <span className="text-mint">están online</span>
               </>
             }
-            description="Doce productos publicados entre e-commerce, web apps y sitios estáticos. Cada tarjeta abre el proyecto real."
+            description="Doce productos publicados entre e-commerce, web apps y sitios estáticos."
           />
         </Reveal>
 

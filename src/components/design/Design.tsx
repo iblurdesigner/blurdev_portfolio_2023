@@ -14,7 +14,7 @@ export default function Design() {
             eyebrow="Diseño"
             title={
               <>
-                También lo <span className="text-mint">diseño</span> antes de programarlo
+                Sección de <span className="text-mint">diseño</span> editorial
               </>
             }
             description="Editorial, identidad y campañas. La misma obsesión por el detalle, en soportes que no son pantalla."
