@@ -48,7 +48,7 @@ export default function OpengraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ fontSize: 96, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>
-            Frontend
+            Ingeniero
           </div>
           <div
             style={{
@@ -59,12 +59,12 @@ export default function OpengraphImage() {
               color: "#57f3c3",
             }}
           >
-            Developer
+            de Software
           </div>
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22 }}>
-          <div style={{ color: "#8a90a3" }}>Next.js · TypeScript · Tailwind · Motion</div>
+          <div style={{ color: "#8a90a3" }}>Next.js · TypeScript · Node.js · IA · GCP</div>
           <div style={{ color: "#57f3c3" }}>4+ años · 12 proyectos</div>
         </div>
       </div>

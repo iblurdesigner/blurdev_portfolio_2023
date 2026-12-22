@@ -1,6 +1,6 @@
 # Blur Dev — Portfolio
 
-Portafolio personal de David Flores (Blur Dev), Frontend Developer.
+Portafolio personal de David Flores (Blur Dev), Ingeniero de Software.
 Dark UI, tipografía display, scroll narrativo con Lenis + Motion y datos tipados que se renderizan en el servidor.
 
 ## Stack

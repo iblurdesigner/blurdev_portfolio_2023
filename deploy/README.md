@@ -130,9 +130,14 @@ www.davidflores.online {
 }
 
 n8n.davidflores.online {
-	reverse_proxy localhost:5678
+	reverse_proxy localhost:5678 {
+		flush_interval -1
+	}
 }
 ```
+
+`flush_interval -1` ya estaba en tu Caddyfile para n8n: desactiva el buffering del
+proxy para las respuestas en streaming (SSE). No lo pierdas al mover el bloque.
 
 ## 6. Verificación
 

@@ -4,10 +4,10 @@ export const siteUrl =
 export const profile = {
   name: "David Flores",
   alias: "Blur Dev",
-  role: "Frontend Developer",
-  headline: ["Frontend", "Developer"],
+  role: "Ingeniero de Software",
+  headline: ["Ingeniero", "de Software"],
   tagline:
-    "Diseño y construyo interfaces que se sienten tan bien como se ven: rápidas, accesibles y con detalle en cada transición.",
+    "Diseño, construyo y despliego productos completos: interfaces cuidadas, APIs, datos, IA y la infraestructura en GCP que los sostiene.",
   email: "davidisaac.floresmedrano@gmail.com",
   resume: "/cv/david-flores-cv.pdf",
   availability: "Disponible para nuevos proyectos",
@@ -24,7 +24,7 @@ export const profile = {
     },
   ],
   stats: [
-    { value: "4+", label: "años construyendo interfaces" },
+    { value: "4+", label: "años construyendo software" },
     { value: "12", label: "proyectos publicados" },
     { value: "Ing.", label: "en Informática" },
   ],
@@ -54,11 +54,16 @@ export const stack = [
   "Node.js",
   "MongoDB",
   "GraphQL",
+  "Google Cloud",
+  "IA",
   "Figma",
 ] as const;
 
 export const timeline = [
-  { period: "Ahora", label: "Frontend Developer · proyectos propios y freelance" },
-  { period: "Stack", label: "Next.js · React · TypeScript · Motion" },
+  {
+    period: "Ahora",
+    label: "Ingeniero de Software · frontend, backend, datos, IA e infraestructura en GCP",
+  },
+  { period: "Stack", label: "Next.js · TypeScript · Node.js · IA · GCP" },
   { period: "Base", label: "Ingeniería en Informática" },
 ] as const;

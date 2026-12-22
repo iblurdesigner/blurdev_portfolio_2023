@@ -40,6 +40,11 @@ www.davidflores.online {
 #   N8N_EDITOR_BASE_URL=https://n8n.davidflores.online/
 #   N8N_WEBHOOK_URL=https://n8n.davidflores.online/
 #   N8N_PROXY_HOPS=1
+#
+# flush_interval -1 es el ajuste que n8n ya tenía en la VPS: desactiva el
+# buffering del proxy para respuestas en streaming (SSE). Conservalo.
 n8n.davidflores.online {
-	reverse_proxy localhost:5678
+	reverse_proxy localhost:5678 {
+		flush_interval -1
+	}
 }

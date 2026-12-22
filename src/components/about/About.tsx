@@ -28,9 +28,11 @@ export default function About() {
                 framework.
               </p>
               <p>
-                Soy Ingeniero en Informática. Hoy trabajo con Next.js, React y TypeScript, y me
-                enfoco en lo que se siente antes de verse: velocidad real, accesibilidad y
-                transiciones que acompañan al contenido en lugar de estorbar.
+                Soy Ingeniero en Informática y trabajo de punta a punta: frontend con Next.js,
+                React y TypeScript; backend y APIs; modelado de bases de datos; desarrollo asistido
+                con IA; y despliegue de infraestructura en Google Cloud. En lo que se ve, me enfoco
+                en lo que se siente antes de verse: velocidad real, accesibilidad y transiciones que
+                acompañan al contenido en lugar de estorbar.
               </p>
             </Reveal>
 
