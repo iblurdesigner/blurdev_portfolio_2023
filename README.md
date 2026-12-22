@@ -1,7 +1,7 @@
 # Blur Dev — Portfolio
 
 Portafolio personal de David Flores (Blur Dev), Ingeniero de Software.
-Dark UI, tipografía display, scroll narrativo con Lenis + Motion y datos tipados que se renderizan en el servidor.
+Dark UI, tipografía display, scroll narrativo con Lenis + Motion y datos tipados que se renderizan en el servidor. Disponible en español (`/`) e inglés (`/en`).
 
 ## Stack
 
@@ -35,40 +35,61 @@ Sin esa variable, las URLs absolutas apuntan a `http://localhost:3000`. En produ
 ```
 src/
   app/
-    layout.tsx            # fuentes, metadata, JSON-LD, smooth scroll
-    page.tsx              # composición de secciones (Server Component)
+    (es)/                 # versión en español en / (layout raíz + page + OG image)
+    en/                   # versión en inglés en /en (layout raíz + page + OG image)
+    fonts.ts              # fuentes compartidas por los dos layouts raíz
     globals.css           # tema Tailwind 4, utilidades y keyframes
-    opengraph-image.tsx   # tarjeta social generada con next/og
     icon.svg              # favicon
+    global-not-found.tsx  # 404 bilingüe (experimental.globalNotFound)
     sitemap.ts / robots.ts
   components/
+    HomePage.tsx                   # composición de secciones para un locale
     hero/ work/ about/ contact/    # secciones
-    layout/                        # navbar, footer, marquee, smooth scroll
-    ui/                            # Reveal, MagneticLink, SectionHeading
+    layout/                        # RootShell, navbar, footer, marquee, smooth scroll
+    ui/                            # Reveal, MagneticLink, SectionHeading, HeadingText
     icons.tsx                      # iconos SVG inline
   data/
-    profile.ts            # datos personales, stats, stack, timeline
-    portfolio.ts          # proyectos tipados + metadatos del stack
+    profile.ts            # datos neutrales: nombre, alias, email, CV, redes
+    portfolio.ts          # proyectos (estructura) + metadatos del stack
+    design.ts             # piezas de Behance (estructura)
+  i18n/
+    config.ts             # locales y rutas (/ y /en)
+    types.ts              # tipo Dictionary
+    es.ts / en.ts         # todos los textos por idioma
+    index.ts              # getDictionary + merge de proyectos y piezas
+    metadata.ts           # metadata, canonical y hreflang por idioma
+    og.tsx                # tarjeta Open Graph por idioma
 public/
   cv/david-flores-cv.pdf  # CV descargable
   *.png                   # logos del stack usados en las tarjetas
 ```
 
+## Idiomas (i18n)
+
+- **Español en `/`** (sin prefijo, es el `x-default`) e **inglés en `/en`**. Cada uno tiene su propio layout raíz con `<html lang>` correcto, `<title>`, descripción, keywords y JSON-LD.
+- El `metadata` de cada idioma genera `canonical`, `rel="alternate"` con `hreflang` (`es`, `en`, `x-default`), `og:locale` y una tarjeta Open Graph propia (`/en/opengraph-image` en inglés; la española sale con un hash en la URL que Next inyecta en el HTML). El `sitemap.xml` lista ambas URLs con sus alternates.
+- El switch de idioma está en la navbar (escritorio y móvil) y apunta a la home del otro idioma.
+- Los `id` de sección (`#proyectos`, `#diseno`, `#sobre-mi`, `#contacto`) son los mismos en ambos idiomas para que los anchors funcionen igual.
+- Los textos viven en `src/i18n/es.ts` y `src/i18n/en.ts`, tipados con `Dictionary` (`src/i18n/types.ts`): si agregás una clave o cambiás la forma de una, TypeScript marca el otro idioma hasta completarlo.
+- Los datos estructurales (URLs, imágenes, categorías, stack) quedan una sola vez en `src/data/`; las descripciones traducidas se indexan por `id` en `work.projectDescriptions` y `design.pieceDescriptions`.
+
 ## Cómo agregar un proyecto
 
-Editá `src/data/portfolio.ts` y agregá un objeto al array `projects`. El tipo `Project` obliga a completar categoría y stack, así que un error de tipeo rompe el build en lugar de la UI.
+1. Agregá el objeto en `projects` de `src/data/portfolio.ts` (el tipo obliga a completar categoría y stack, así que un error de tipeo rompe el build en lugar de la UI).
+2. Sumá la descripción en `work.projectDescriptions` de `src/i18n/es.ts` y de `src/i18n/en.ts`, usando el mismo `id` como clave.
 
 ```ts
 {
   id: 13,
   title: "Nombre",
-  description: "Una o dos líneas. Se recortan a dos líneas en la tarjeta.",
   href: "https://...",
   image: "https://storage.googleapis.com/blurdev_portfolio_bucket/...",
   category: "webapp",
   stack: ["next", "react", "mongo"],
 }
 ```
+
+Para sumar una pieza de diseño, hacé lo mismo en `designPieces` (`src/data/design.ts`) y en `design.pieceDescriptions` de ambos idiomas.
 
 Si la imagen viene de otro dominio, agregalo en `images.remotePatterns` de `next.config.ts`.
 
@@ -99,6 +120,7 @@ los estáticos y `public/`.
 
 ## Pendientes
 
+- Actualizar el CV PDF (hoy en `public/cv/david-flores-cv.pdf`): todavía dice Frontend Developer.
 - Definir `NEXT_PUBLIC_SITE_URL` en producción si el dominio cambia (hoy: `https://davidflores.online`).
 - Borrar `public/David Flores CV2025.pdf`, que quedó como residuo del CV anterior.
 - Borrar los assets sin usar de `public/` (`background_*.jpg`, `logoEmotivo.png`, `next.svg`, `vercel*.svg`, `favicon01.svg`).

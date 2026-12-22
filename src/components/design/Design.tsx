@@ -1,28 +1,31 @@
 import Image from "next/image";
-import { designPieces } from "@/data/design";
+import type { DesignPiece } from "@/data/design";
+import type { Dictionary } from "@/i18n/types";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
+import HeadingText from "@/components/ui/HeadingText";
 import { ArrowUpRight } from "@/components/icons";
 
-export default function Design() {
+type DesignProps = {
+  design: Dictionary["design"];
+  pieces: DesignPiece[];
+};
+
+export default function Design({ design, pieces }: DesignProps) {
   return (
     <section id="diseno" className="relative scroll-mt-24 px-5 py-24 md:px-10 md:py-32">
       <div className="mx-auto w-full max-w-6xl">
         <Reveal>
           <SectionHeading
-            index="02"
-            eyebrow="Diseño"
-            title={
-              <>
-                Sección de <span className="text-mint">diseño</span> editorial
-              </>
-            }
-            description="Editorial, identidad y campañas. La misma obsesión por el detalle, en soportes que no son pantalla."
+            index={design.index}
+            eyebrow={design.eyebrow}
+            title={<HeadingText heading={design.title} />}
+            description={design.description}
           />
         </Reveal>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {designPieces.map((piece, index) => (
+          {pieces.map((piece, index) => (
             <Reveal key={piece.id} delay={index * 0.04}>
               <a
                 href={piece.href}
@@ -53,7 +56,7 @@ export default function Design() {
                   </div>
                   <ArrowUpRight className="mt-1 size-4 shrink-0 text-white/35 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-mint" />
                 </div>
-                <span className="sr-only">(se abre en Behance, en una nueva pestaña)</span>
+                <span className="sr-only">{design.newTab}</span>
               </a>
             </Reveal>
           ))}

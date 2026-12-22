@@ -1,11 +1,11 @@
-import { stack } from "@/data/profile";
+import type { Dictionary } from "@/i18n/types";
 
-export default function TechMarquee() {
-  const items = [...stack, ...stack];
+export default function TechMarquee({ marquee }: { marquee: Dictionary["marquee"] }) {
+  const items = [...marquee.stack, ...marquee.stack];
 
   return (
     <section
-      aria-label="Tecnologías con las que trabajo"
+      aria-label={marquee.ariaLabel}
       className="relative overflow-hidden border-y border-line bg-ink-2/70 py-5"
     >
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-linear-to-r from-ink to-transparent" />
@@ -14,7 +14,7 @@ export default function TechMarquee() {
         {items.map((tech, index) => (
           <span
             key={`${tech}-${index}`}
-            aria-hidden={index >= stack.length}
+            aria-hidden={index >= marquee.stack.length}
             className="flex items-center gap-10 font-display text-lg font-medium tracking-tight text-white/60"
           >
             {tech}

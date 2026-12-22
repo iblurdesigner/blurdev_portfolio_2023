@@ -1,11 +1,12 @@
 import { ImageResponse } from "next/og";
-import { profile } from "@/data/profile";
+import type { Locale } from "./config";
+import { getDictionary } from "./index";
 
-export const alt = `${profile.name} — ${profile.role}`;
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export function renderOgImage(locale: Locale) {
+  const dict = getDictionary(locale);
+  const { name, alias, headline } = dict.profile;
+  const [firstLine, secondLine] = headline;
 
-export default function OpengraphImage() {
   return new ImageResponse(
     (
       <div
@@ -39,16 +40,16 @@ export default function OpengraphImage() {
             D
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 26, fontWeight: 600 }}>{profile.name}</div>
+            <div style={{ fontSize: 26, fontWeight: 600 }}>{name}</div>
             <div style={{ fontSize: 18, color: "#8a90a3", letterSpacing: 4 }}>
-              {profile.alias.toUpperCase()}
+              {alias.toUpperCase()}
             </div>
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ fontSize: 96, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>
-            Ingeniero
+            {firstLine}
           </div>
           <div
             style={{
@@ -59,16 +60,16 @@ export default function OpengraphImage() {
               color: "#57f3c3",
             }}
           >
-            de Software
+            {secondLine}
           </div>
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22 }}>
-          <div style={{ color: "#8a90a3" }}>Next.js · TypeScript · Node.js · IA · GCP</div>
-          <div style={{ color: "#57f3c3" }}>4+ años · 12 proyectos</div>
+          <div style={{ color: "#8a90a3" }}>{dict.meta.ogStack}</div>
+          <div style={{ color: "#57f3c3" }}>{dict.meta.ogStats}</div>
         </div>
       </div>
     ),
-    size,
+    { width: 1200, height: 630 },
   );
 }

@@ -1,7 +1,12 @@
-import { profile } from "@/data/profile";
+import type { Dictionary } from "@/i18n/types";
 import { Logo } from "@/components/icons";
 
-export default function Footer() {
+type FooterProps = {
+  footer: Dictionary["footer"];
+  profile: Pick<Dictionary["profile"], "name" | "role">;
+};
+
+export default function Footer({ footer, profile }: FooterProps) {
   return (
     <footer className="border-t border-line px-5 py-10 md:px-10">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
@@ -16,14 +21,14 @@ export default function Footer() {
         </div>
 
         <p className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-white/55">
-          © 2026 — Hecho con Next.js 16, Tailwind 4 y Motion
+          {footer.madeWith}
         </p>
 
         <a
           href="#inicio"
           className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-white/60 transition-colors hover:text-mint"
         >
-          Volver arriba ↑
+          {footer.backToTop}
         </a>
       </div>
     </footer>

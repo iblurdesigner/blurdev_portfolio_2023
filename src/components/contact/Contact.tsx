@@ -1,17 +1,25 @@
 "use client";
 
 import { useState } from "react";
-import { profile } from "@/data/profile";
+import type { Dictionary } from "@/i18n/types";
 import Reveal from "@/components/ui/Reveal";
 import MagneticLink from "@/components/ui/MagneticLink";
+import HeadingText from "@/components/ui/HeadingText";
 import { Check, Copy, Github, Linkedin, Mail } from "@/components/icons";
 
-export default function Contact() {
+type ContactProps = {
+  contact: Dictionary["contact"];
+  availability: string;
+  email: string;
+  socials: Dictionary["profile"]["socials"];
+};
+
+export default function Contact({ contact, availability, email, socials }: ContactProps) {
   const [copied, setCopied] = useState(false);
 
   async function copyEmail() {
     try {
-      await navigator.clipboard.writeText(profile.email);
+      await navigator.clipboard.writeText(email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -29,29 +37,28 @@ export default function Contact() {
       <div className="mx-auto w-full max-w-6xl">
         <Reveal>
           <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.28em] text-mint">
-            <span className="text-white/55">04</span>
+            <span className="text-white/55">{contact.index}</span>
             <span className="h-px w-8 bg-mint/40" aria-hidden="true" />
-            Contacto
+            {contact.eyebrow}
           </p>
 
           <h2 className="mt-6 max-w-4xl text-[clamp(2.4rem,7vw,5.5rem)] font-semibold leading-[0.92] tracking-[-0.04em]">
-            ¿Construimos <span className="text-stroke-mint">algo</span> juntos?
+            <HeadingText heading={contact.title} accentClassName="text-stroke-mint" />
           </h2>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/55">
-            {profile.availability}. Contame qué tenés en mente y te respondo con una propuesta
-            concreta: alcance, tiempos y stack.
+            {availability}. {contact.body}
           </p>
         </Reveal>
 
         <Reveal delay={0.1} className="mt-10">
           <div className="flex flex-col gap-4 rounded-3xl border border-line bg-ink-2 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <a
-              href={`mailto:${profile.email}`}
+              href={`mailto:${email}`}
               className="group flex items-center gap-3 text-lg font-medium text-white transition-colors hover:text-mint sm:text-xl"
             >
               <Mail className="size-5 shrink-0 text-mint" />
-              <span className="break-all">{profile.email}</span>
+              <span className="break-all">{email}</span>
             </a>
 
             <div className="flex items-center gap-2">
@@ -61,10 +68,10 @@ export default function Contact() {
                 className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm text-white/70 transition-colors hover:border-mint/40 hover:text-white"
               >
                 {copied ? <Check className="size-4 text-mint" /> : <Copy className="size-4" />}
-                {copied ? "Copiado" : "Copiar"}
+                {copied ? contact.copied : contact.copy}
               </button>
-              <MagneticLink href={`mailto:${profile.email}`} className="px-5 py-2.5">
-                Escribime
+              <MagneticLink href={`mailto:${email}`} className="px-5 py-2.5">
+                {contact.emailCta}
               </MagneticLink>
             </div>
           </div>
@@ -72,7 +79,7 @@ export default function Contact() {
 
         <Reveal delay={0.16} className="mt-10">
           <ul className="flex flex-wrap items-center gap-3">
-            {profile.socials.map((social) => (
+            {socials.map((social) => (
               <li key={social.label}>
                 <a
                   href={social.href}

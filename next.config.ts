@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
   output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    globalNotFound: true,
+  },
   reactStrictMode: true,
   compress: true,
   poweredByHeader: false,

@@ -1,8 +1,14 @@
-import { principles, profile, timeline } from "@/data/profile";
+import type { Dictionary } from "@/i18n/types";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
+import HeadingText from "@/components/ui/HeadingText";
 
-export default function About() {
+type AboutProps = {
+  about: Dictionary["about"];
+  alias: string;
+};
+
+export default function About({ about, alias }: AboutProps) {
   return (
     <section id="sobre-mi" className="relative scroll-mt-24 px-5 py-24 md:px-10 md:py-32">
       <div className="mx-auto w-full max-w-6xl">
@@ -10,34 +16,20 @@ export default function About() {
           <div className="lg:col-span-7">
             <Reveal>
               <SectionHeading
-                index="03"
-                eyebrow="Sobre mí"
-                title={
-                  <>
-                    Primero entender, <span className="text-mint">después construir</span>
-                  </>
-                }
+                index={about.index}
+                eyebrow={about.eyebrow}
+                title={<HeadingText heading={about.title} />}
               />
             </Reveal>
 
             <Reveal delay={0.08} className="mt-8 space-y-5 text-base leading-relaxed text-white/60">
-              <p>
-                Llevo más de cuatro años construyendo para la web. Empecé manipulando el DOM a
-                mano, cuando React todavía no era la opción por defecto, y eso me dejó una base que
-                no se aprende en un tutorial: saber qué pasa debajo antes de taparlo con un
-                framework.
-              </p>
-              <p>
-                Soy Ingeniero en Informática y trabajo de punta a punta: frontend con Next.js,
-                React y TypeScript; backend y APIs; modelado de bases de datos; desarrollo asistido
-                con IA; y despliegue de infraestructura en Google Cloud. En lo que se ve, me enfoco
-                en lo que se siente antes de verse: velocidad real, accesibilidad y transiciones que
-                acompañan al contenido en lugar de estorbar.
-              </p>
+              {about.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </Reveal>
 
             <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
-              {principles.map((principle, index) => (
+              {about.principles.map((principle, index) => (
                 <li key={principle.title} className="bg-ink-2 p-5">
                   <Reveal delay={0.1 + index * 0.06}>
                     <p className="font-mono text-[0.65rem] tracking-[0.24em] text-mint/70">
@@ -56,14 +48,14 @@ export default function About() {
               <div className="overflow-hidden rounded-3xl border border-line bg-ink-2">
                 <div className="flex items-center justify-between border-b border-line px-5 py-4">
                   <p className="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-white/60">
-                    Resumen
+                    {about.summaryLabel}
                   </p>
                   <span className="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-mint">
-                    {profile.alias}
+                    {alias}
                   </span>
                 </div>
                 <dl className="divide-y divide-line">
-                  {timeline.map((item) => (
+                  {about.timeline.map((item) => (
                     <div key={item.period} className="flex gap-5 px-5 py-4">
                       <dt className="w-16 shrink-0 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-white/55">
                         {item.period}
@@ -73,10 +65,7 @@ export default function About() {
                   ))}
                 </dl>
                 <div className="border-t border-line bg-ink-3/60 p-5">
-                  <p className="text-sm leading-relaxed text-white/65">
-                    Trabajo remoto, en equipos chicos, con foco en producto. Si el proyecto necesita
-                    un stack distinto, lo aprendo: los fundamentos ya están.
-                  </p>
+                  <p className="text-sm leading-relaxed text-white/65">{about.note}</p>
                 </div>
               </div>
             </Reveal>

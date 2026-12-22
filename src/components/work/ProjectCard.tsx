@@ -8,9 +8,15 @@ import { ArrowUpRight } from "@/components/icons";
 type ProjectCardProps = {
   project: Project;
   index: number;
+  labels: {
+    newTab: string;
+    stackLabel: string;
+    /** Template with a {title} placeholder. */
+    screenshotAlt: string;
+  };
 };
 
-export default function ProjectCard({ project, index }: ProjectCardProps) {
+export default function ProjectCard({ project, index, labels }: ProjectCardProps) {
   const reduce = useReducedMotion();
   const rotateX = useSpring(0, { stiffness: 140, damping: 18, mass: 0.4 });
   const rotateY = useSpring(0, { stiffness: 140, damping: 18, mass: 0.4 });
@@ -46,7 +52,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           <div className="relative aspect-[4/3] overflow-hidden bg-ink-3">
             <Image
               src={project.image}
-              alt={`Captura de pantalla de ${project.title}`}
+              alt={labels.screenshotAlt.replace("{title}", project.title)}
               fill
               sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 92vw"
               className="object-cover object-top transition-transform duration-700 ease-expo group-hover:scale-[1.05]"
@@ -68,7 +74,10 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
               {project.description}
             </p>
 
-            <ul className="mt-auto flex flex-wrap items-center gap-2 pt-5" aria-label="Stack">
+            <ul
+              className="mt-auto flex flex-wrap items-center gap-2 pt-5"
+              aria-label={labels.stackLabel}
+            >
               {project.stack.map((slug) => {
                 const meta = stackMeta[slug];
                 return (
@@ -85,7 +94,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
               })}
             </ul>
           </div>
-          <span className="sr-only">(se abre en una nueva pestaña)</span>
+          <span className="sr-only">{labels.newTab}</span>
         </a>
       </article>
     </motion.div>

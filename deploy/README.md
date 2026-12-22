@@ -143,10 +143,13 @@ proxy para las respuestas en streaming (SSE). No lo pierdas al mover el bloque.
 
 ```bash
 curl -I https://davidflores.online                    # 200 + HSTS
+curl -I https://davidflores.online/en                 # 200 (versión en inglés)
 curl -I https://www.davidflores.online                # 301 al apex
 curl -I https://n8n.davidflores.online                # 200 (editor de n8n)
-curl -s https://davidflores.online/sitemap.xml        # loc = https://davidflores.online
-curl -sI https://davidflores.online/opengraph-image   # image/png
+curl -s https://davidflores.online/sitemap.xml        # 2 URLs (es + /en) con xhtml:link
+curl -sI https://davidflores.online/en/opengraph-image # image/png
+# La OG en español lleva un hash en la URL: usá la que aparece en el HTML
+# curl -s https://davidflores.online | grep -o 'og:image" content="[^"]*'
 curl -sI https://davidflores.online/cv/david-flores-cv.pdf
 sudo journalctl -u caddy -f                            # emisión de certificados
 docker compose logs -f --tail=50 web

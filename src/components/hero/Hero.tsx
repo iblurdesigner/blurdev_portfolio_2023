@@ -10,9 +10,14 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { profile } from "@/data/profile";
+import type { Dictionary } from "@/i18n/types";
 import MagneticLink from "@/components/ui/MagneticLink";
 import { ArrowDown, Download, Github, Linkedin } from "@/components/icons";
+
+type HeroProps = {
+  profile: Dictionary["profile"];
+  hero: Dictionary["hero"];
+};
 
 function Headline({ lines }: { lines: readonly string[] }) {
   const reduce = useReducedMotion();
@@ -35,7 +40,7 @@ function Headline({ lines }: { lines: readonly string[] }) {
   );
 }
 
-export default function Hero() {
+export default function Hero({ profile, hero }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
 
@@ -111,12 +116,16 @@ export default function Hero() {
             className="mt-9 flex flex-wrap items-center gap-3"
           >
             <MagneticLink href="#proyectos">
-              Ver proyectos
+              {hero.viewProjects}
               <ArrowDown className="size-4 -rotate-90 transition-transform duration-300 group-hover:translate-x-0.5" />
             </MagneticLink>
-            <MagneticLink href={profile.resume} variant="ghost" download="David Flores CV.pdf">
+            <MagneticLink
+              href={profile.resume}
+              variant="ghost"
+              download="David Flores CV.pdf"
+            >
               <Download className="size-4" />
-              Descargar CV
+              {hero.downloadCv}
             </MagneticLink>
           </motion.div>
 
@@ -144,7 +153,7 @@ export default function Hero() {
           <div className="relative overflow-hidden rounded-[2rem] border border-line bg-ink-2">
             <Image
               src="/hero.jpg"
-              alt={`Retrato de ${profile.name}`}
+              alt={hero.portraitAlt}
               width={732}
               height={704}
               priority
@@ -155,7 +164,7 @@ export default function Hero() {
             <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-ink/70 px-4 py-3 backdrop-blur-md">
               <div>
                 <p className="font-mono text-[0.6rem] uppercase tracking-[0.22em] text-mint">
-                  En el código
+                  {hero.inCode}
                 </p>
                 <p className="text-sm text-white/80">Next.js · TypeScript · Motion</p>
               </div>
@@ -187,7 +196,7 @@ export default function Hero() {
           className="group flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.24em] text-white/60 transition-colors hover:text-mint"
         >
           <ArrowDown className="size-3.5 transition-transform duration-300 group-hover:translate-y-1" />
-          Scroll para explorar
+          {hero.scroll}
         </a>
         <p className="font-mono text-[0.65rem] uppercase tracking-[0.24em] text-white/55">
           {profile.alias} — 2026
